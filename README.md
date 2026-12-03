@@ -24,9 +24,9 @@ V = N mod 3 = 4115 mod 3 = 2
 Windows PowerShell:
 
 ```powershell
-.\gradlew.bat clean build
-.\gradlew.bat demo
-.\gradlew.bat run --args="--warmup 1000 --requests 10000 --pool-size 128 --output results/benchmark.csv"
+java -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain clean build
+java -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain demo
+java -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain run --args="--warmup 1000 --requests 10000 --pool-size 128 --output results/benchmark.csv"
 ```
 
 Linux або macOS:
@@ -125,7 +125,7 @@ public record ScoringVerdict(String traceId, CreditRequest request,
 lab4-financial-scoring/
 ├── build.gradle
 ├── settings.gradle
-├── gradlew / gradlew.bat
+├── gradlew
 ├── gradle/
 │   ├── libs.versions.toml
 │   └── wrapper/

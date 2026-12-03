@@ -26,6 +26,20 @@ application {
     applicationDefaultJvmArgs = ['-Xms256m', '-Xmx1g', '-Dfile.encoding=UTF-8']
 }
 
+tasks.named('startScripts') {
+    doLast {
+        delete windowsScript
+    }
+}
+
+distributions {
+    main {
+        contents {
+            exclude '**/*.bat'
+        }
+    }
+}
+
 dependencies {
     testImplementation platform(libs.junit.bom)
     testImplementation libs.junit.jupiter
