@@ -1,0 +1,78 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'jacoco'
+}
+
+group = 'ua.kpi.comsys'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+application {
+    mainClass = 'ua.kpi.comsys.vthreads.PerformanceBenchmarkMain'
+    applicationDefaultJvmArgs = ['-Xms256m', '-Xmx1g', '-Dfile.encoding=UTF-8']
+}
+
+dependencies {
+    testImplementation platform(libs.junit.bom)
+    testImplementation libs.junit.jupiter
+    testRuntimeOnly libs.junit.platform.launcher
+}
+
+jacoco {
+    toolVersion = libs.versions.jacoco.get()
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+tasks.register('demo', JavaExec) {
+    group = 'application'
+    description = 'Demonstrates all three financial scoring implementations.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ua.kpi.comsys.vthreads.FinancialScoringDemo'
+    jvmArgs '-Dfile.encoding=UTF-8'
+}
+
+tasks.register('benchmark', JavaExec) {
+    group = 'application'
+    description = 'Runs 1,000 warmup and 10,000 measured requests per approach.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = application.mainClass
+    jvmArgs application.applicationDefaultJvmArgs
+    if (project.hasProperty('benchmarkArgs')) {
+        args project.property('benchmarkArgs').toString().split(' ')
+    }
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': application.mainClass.get()
+    }
+}
