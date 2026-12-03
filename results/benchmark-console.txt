@@ -1,0 +1,38 @@
+> Task :compileJava UP-TO-DATE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+
+> Task :run
+Java 25.0.1 | Windows 10 amd64 | processors=12 | maxHeapMiB=1024.0
+Each approach: warmup=1000, measured=10000, platform pool=128, agency delay=300..700 ms
+Latency includes queue wait from driver submission to verdict.
+Peak threads: Java platform threads including infrastructure/carriers; virtual threads excluded.
+Heap: Java heap only, sampled every 10 ms; no forced GC between approaches.
+
+ThreadPool: warming up...
+ThreadPool: measuring...
+ThreadPool: completed=10000 failed=0 total=117.755 s throughput=84.92 ops/s
+  latency p50=59836.268 p95=111815.637 p99=116486.185 ms
+  platform threads before=149 peak=149 newly started=0
+  heap before=37.96 after=98.33 sampled peak=98.40 MiB; checksum=8358807046832639355
+
+CompletableFuture: warming up...
+CompletableFuture: measuring...
+CompletableFuture: completed=10000 failed=0 total=117.778 s throughput=84.91 ops/s
+  latency p50=59024.170 p95=111851.760 p99=116524.706 ms
+  platform threads before=149 peak=149 newly started=0
+  heap before=110.70 after=69.92 sampled peak=110.70 MiB; checksum=8358807046832639355
+
+VirtualThreads: warming up...
+VirtualThreads: measuring...
+VirtualThreads: completed=10000 failed=0 total=0.832 s throughput=12024.30 ops/s
+  latency p50=665.178 p95=781.856 p99=809.906 ms
+  platform threads before=22 peak=22 newly started=0
+  heap before=82.35 after=36.69 sampled peak=149.73 MiB; checksum=8358807046832639355
+
+All approaches produced identical decisions for all 10000 measured requests.
+CSV: results/benchmark.csv
+
+BUILD SUCCESSFUL in 4m 22s
+2 actionable tasks: 1 executed, 1 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.0/userguide/configuration_cache_enabling.html

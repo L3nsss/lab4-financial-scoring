@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.kpi.comsys.vthreads.EngineLifecycleTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-30T16:05:30.759Z" hostname="local" time="0.041">
+  <properties/>
+  <testcase name="[1] THREAD_POOL" classname="ua.kpi.comsys.vthreads.EngineLifecycleTest" time="0.021"/>
+  <testcase name="[2] COMPLETABLE_FUTURE" classname="ua.kpi.comsys.vthreads.EngineLifecycleTest" time="0.006"/>
+  <testcase name="[3] VIRTUAL_THREADS" classname="ua.kpi.comsys.vthreads.EngineLifecycleTest" time="0.004"/>
+  <testcase name="cancellingAsyncResultInterruptsUnderlyingAgencyTasks()" classname="ua.kpi.comsys.vthreads.EngineLifecycleTest" time="0.002"/>
+  <testcase name="closingAsyncEngineCompletesRequestsWhoseTasksAreStillQueued()" classname="ua.kpi.comsys.vthreads.EngineLifecycleTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.kpi.comsys.vthreads.CreditRequestTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-11-30T16:05:30.631Z" hostname="local" time="0.126">
+  <properties/>
+  <testcase name="rejectsMissingAmount()" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.002"/>
+  <testcase name="[1] null" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.025"/>
+  <testcase name="[2] " classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="[3] 123456789" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="[4] 12345678901" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="[5] 12345A7890" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="[6]  123456789" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="[7] 123456789 " classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="[8] １２３４５６７８９０" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="[9] ١٢٣٤٥٦٧٨٩٠" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="acceptsAmountAndTermBoundariesAndPreservesLeadingTaxIdZeros()" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="[1] -1" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.005"/>
+  <testcase name="[2] 0" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.0"/>
+  <testcase name="[3] 121" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="[4] 2147483647" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="comparesMonetaryBoundsNumericallyRegardlessOfScale()" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.0"/>
+  <testcase name="[1] -1000" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.002"/>
+  <testcase name="[2] 0" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="[3] 999.99" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <testcase name="[4] 1000000.01" classname="ua.kpi.comsys.vthreads.CreditRequestTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

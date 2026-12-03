@@ -1,0 +1,24 @@
+> Task :compileJava UP-TO-DATE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :jar
+> Task :startScripts
+> Task :distTar
+> Task :distZip
+> Task :assemble
+> Task :compileTestJava UP-TO-DATE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test UP-TO-DATE
+> Task :jacocoTestReport UP-TO-DATE
+> Task :check UP-TO-DATE
+> Task :build
+
+> Task :demo
+ThreadPool: score=404, approved=false, time=757 ms, trace=TRACE-FIN-68e8016b-e864-4d7a-a239-2b44b3106cd1
+CompletableFuture: score=404, approved=false, time=704 ms, trace=TRACE-FIN-b193500d-3047-4ea4-ab0e-4dae36480029
+VirtualThreads: score=404, approved=false, time=705 ms, trace=TRACE-FIN-eb0c3290-09d3-4025-a611-eba67f60f3bc
+
+BUILD SUCCESSFUL in 3s
+9 actionable tasks: 5 executed, 4 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.0/userguide/configuration_cache_enabling.html
